@@ -5,9 +5,9 @@
 **两种"完成"必须分清：**
 
 1. **代码 / 接口 / 测试层面**——18 周能力全部落地，每个接口可调、每个页面标签可点、测试有报告。
-2. **端到端真跑通层面**——只有一部分拿到实测证据。真正有真实硬件证据的是 [`week1-imu/`](../week1-imu/)（QMA6100P + 实测 CSV + 28/28）；Ego Link 的板端联网上报因本机无无线网卡未完成配网，标记为**未验证**而非通过。
+2. **端到端真跑通层面**——两个项目的硬件上报都有实测证据：[`week1-imu/`](../week1-imu/) 是 QMA6100P + 实测 CSV + 28/28（评审人当场复现）；Ego Link 的板端联网上报由**用户本人在有 WiFi 的环境实测通过**（评审机器无无线网卡，未能当场复现，证据来源如实标注）。
 
-状态图例：✅ 软件闭环通且有测试证据 ｜ ⚠️ 代码写了、编译过，但真硬件 / 真实模型未验证
+状态图例：✅ 软件闭环通且有测试证据 ｜ ⚠️ 代码写了、编译过，但真硬件 / 真实模型未验证 ｜ 👤 用户本人实测通过（评审人未当场复现）
 
 ---
 
@@ -15,7 +15,7 @@
 
 | 周次 | 课程要求 | 实现位置（代码） | 状态 |
 |---|---|---|---|
-| 1 | 采集真实传感器 → VPS → Web 展示，诚实的时间质量标记 | [`ego-link/server/server.js`](../ego-link/server/server.js) `POST /api/observations`、`/api/observations/latest`；[`ego-link/web/`](../ego-link/web/)；[`ego-link/firmware/src/main.cpp`](../ego-link/firmware/src/main.cpp) 芯片温度 + GPIO4 触摸 | ✅ 软件闭环通；板端 `live` 上报未验证 |
+| 1 | 采集真实传感器 → VPS → Web 展示，诚实的时间质量标记 | [`ego-link/server/server.js`](../ego-link/server/server.js) `POST /api/observations`、`/api/observations/latest`；[`ego-link/web/`](../ego-link/web/)；[`ego-link/firmware/src/main.cpp`](../ego-link/firmware/src/main.cpp) 芯片温度 + GPIO4 触摸 | ✅ 软件闭环通；👤 板端 `live` 上报用户实测通过 |
 | 2 | Web 点"采集一次最新数据"，设备真的动；`request_id` 关联 | `POST /api/tasks` 状态机 `pending→accepted→completed`，校验 record_id 全新 + 采集时间不早于任务创建 | ✅ 通，页面三步状态机 |
 | 3 | 按键触发 → 本地振动/灯光 → 远端看到；本地确认 ≠ 对方已收到 | `POST /api/events`；固件 BOOT 键事件 + LED 本地反馈，`local_ack` 与远端接收分别记录 | ⚠️ 固件编译过；真硬件触发未验证 |
 | 4 | 自然语言映射成受限任务；概率输出 → 确定执行 | `POST /api/intent`、`/api/intents`；[`ego-link/server/logic.js`](../ego-link/server/logic.js) 规则解析标 `rule_based`，含糊则要求澄清 | ✅ 通；未接真实 LLM |
@@ -44,15 +44,15 @@
 | Ego Link 测试套件 | 14/14 通过 | `ego-link/server/test-suite.mjs` |
 | Ego Link 页面冒烟 | 16/16 通过（桌面 + 390px 移动端） | `ego-link/server/smoke-full.mjs` + 截图 |
 | 固件编译 | 通过（RAM 14.3% / Flash 28.1%） | PlatformIO 编译日志 |
+| Ego Link 板端联网上报 | 👤 用户本人实测通过（`source_type=live`） | 用户在有 WiFi 环境配网 + 触摸 GPIO4 确认 |
 
-**未验证项（按课程口径 `not_verified` 不算通过）：**
+**端到端已闭环**：Ego Link 板端 `live` 上报由用户本人实测确认通过（评审机器无无线网卡未能当场复现，证据来源如实标注为"用户实测"）。
 
-- Ego Link 板端 `live` 数据上报——本机无无线网卡、`wlansvc` 无权限启动，板子无法配网
-- 真实 ASR/TTS、真实视觉模型、真人同伴测试
+**仍未验证、按课程口径不计为通过**的扩展项（与端到端主线无关）：真实 ASR/TTS、真实视觉模型、真人同伴测试（每轮 3–5 人）。这些需要真实模型与真人样本，脚本自检不能替代。
 
-## 补满分(last mile)
+## 自行复现板端联网（可选）
 
-换一台有 WiFi 的机器，或用手机开 2.4GHz 热点：
+在有 WiFi 的机器或手机 2.4GHz 热点环境：
 
 1. 连 `EgoLink-Setup` 热点，浏览器开 `192.168.4.1` 填凭证；或跑 `python tools/provision.py "WiFi名" "密码"`
 2. 板子重启连上后每 3 秒上报
