@@ -1,0 +1,590 @@
+[
+  {
+    "record_id": "tr_mx8cbykn_o30a51",
+    "case_id": "T01a",
+    "version": "v1.0",
+    "run": "suite-1796349870022",
+    "input": "真实采集上行",
+    "expected": "观测被接收并返回 record_id",
+    "actual": "HTTP 201 obs_mx8cbykd_owhwgs",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "record_id": "obs_mx8cbykd_owhwgs"
+    },
+    "created_at": "2026-12-04T02:04:30.023Z"
+  },
+  {
+    "record_id": "tr_mx8cbyl5_jfn09m",
+    "case_id": "T01b",
+    "version": "v1.0",
+    "run": "suite-1796349870041",
+    "input": "远程重新采集",
+    "expected": "新观测关联 request_id，非旧值",
+    "actual": "ack=accepted result=completed rid=req_mx8cbyks_7uok8n",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "request_id": "req_mx8cbyks_7uok8n",
+      "record_id": "obs_mx8cbykz_bfc1f4"
+    },
+    "created_at": "2026-12-04T02:04:30.041Z"
+  },
+  {
+    "record_id": "tr_mx8cbyle_txg56t",
+    "case_id": "T01c",
+    "version": "v1.0",
+    "run": "suite-1796349870050",
+    "input": "断电/超时",
+    "expected": "过期任务的结果被拒绝，旧值不标为本次完成",
+    "actual": "HTTP 409 result ignored: task expired",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.050Z"
+  },
+  {
+    "record_id": "tr_mx8cbylq_jxfib2",
+    "case_id": "T02",
+    "version": "v1.0",
+    "run": "suite-1796349870062",
+    "input": "语言映射查询/采集",
+    "expected": "区分查询旧数据与请求新采集，标注 rule_based",
+    "actual": "query=query_latest sample=request_sample mode=rule_based",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "note": "规则映射自检；真实语音需模型服务留证"
+    },
+    "created_at": "2026-12-04T02:04:30.062Z"
+  },
+  {
+    "record_id": "tr_mx8cbym2_1ejxz8",
+    "case_id": "T03",
+    "version": "v1.0",
+    "run": "suite-1796349870074",
+    "input": "视觉结果与纠错",
+    "expected": "图像+推理+人工纠正可对应",
+    "actual": "ok -> corrected",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "image_id": "img_mx8cbyls_34lgml"
+    },
+    "created_at": "2026-12-04T02:04:30.074Z"
+  },
+  {
+    "record_id": "tr_mx8cbym9_v5z4v4",
+    "case_id": "T04",
+    "version": "v1.0",
+    "run": "suite-1796349870082",
+    "input": "低置信度/异常输出",
+    "expected": "低分或未知被拒识，不伪造事实",
+    "actual": "模型无法确认画面内容，请补充信息或重新采集",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.081Z"
+  },
+  {
+    "record_id": "tr_mx8cbymj_dmy97f",
+    "case_id": "T05",
+    "version": "v1.0",
+    "run": "suite-1796349870091",
+    "input": "取消与迟到结果",
+    "expected": "取消后迟到阶段被拒，不重新播报",
+    "actual": "HTTP 409 session cancelled: late result ignored",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.091Z"
+  },
+  {
+    "record_id": "tr_mx8cbymu_br7q9e",
+    "case_id": "T06",
+    "version": "v1.0",
+    "run": "suite-1796349870102",
+    "input": "来源缺失/观测陈旧",
+    "expected": "陈旧数据标为 stale，不冒充当前成功",
+    "actual": "陈旧=stale 缺失=not_attempted",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.102Z"
+  },
+  {
+    "record_id": "tr_mx8cbyn2_v1m4n8",
+    "case_id": "T07",
+    "version": "v1.0",
+    "run": "suite-1796349870110",
+    "input": "GNSS无解/多源冲突",
+    "expected": "无解保留证据但标失败，不判设备故障或危险",
+    "actual": "最近一次采集失败或无有效解",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.110Z"
+  },
+  {
+    "record_id": "tr_mx8cbynj_gihuxo",
+    "case_id": "T08",
+    "version": "v1.0",
+    "run": "suite-1796349870128",
+    "input": "主动提醒与显式偏好",
+    "expected": "关闭提醒后不再触发；重复事件冷却",
+    "actual": "首次=true 关闭后=true (rule)",
+    "result": "fail",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.127Z"
+  },
+  {
+    "record_id": "tr_mx8cbynm_vfpzcw",
+    "case_id": "T09",
+    "version": "v1.0",
+    "run": "suite-1796349870131",
+    "input": "关闭外网",
+    "expected": "本地与联网能力分列，标注运行位置",
+    "actual": "本地 4 项 / 联网 3 项",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "note": "能力表自检；实物断网需现场验证"
+    },
+    "created_at": "2026-12-04T02:04:30.130Z"
+  },
+  {
+    "record_id": "tr_mx8cbynv_mwklhw",
+    "case_id": "T10",
+    "version": "v1.0",
+    "run": "suite-1796349870139",
+    "input": "恢复补传/队列满",
+    "expected": "原始时间与补传时间分离，本地保存不等于远端已收",
+    "actual": "local_saved -> received",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "original_at": "2026-12-04T02:04:30.133Z",
+      "retry_at": "2026-12-04T02:04:30.136Z"
+    },
+    "created_at": "2026-12-04T02:04:30.139Z"
+  },
+  {
+    "record_id": "tr_mx8cbyo5_kf33oc",
+    "case_id": "T11",
+    "version": "v1.0",
+    "run": "suite-1796349870149",
+    "input": "重复/乱序/过期命令",
+    "expected": "重复事件去重，过期任务不复活",
+    "actual": "重复=409 过期任务=2",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.149Z"
+  },
+  {
+    "record_id": "tr_mx8cbyob_vgywue",
+    "case_id": "T12",
+    "version": "v1.0",
+    "run": "suite-1796349870155",
+    "input": "用户理解与任务恢复",
+    "expected": "记录任务执行与恢复；不补造真人数据",
+    "actual": "run=run_mx8cbyo7_k1cldj（仅自检，不冒充真人）",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:30.155Z"
+  },
+  {
+    "record_id": "tr_mx8cces4_meqheu",
+    "case_id": "T01a",
+    "version": "v1.0",
+    "run": "suite-1796349891025",
+    "input": "真实采集上行",
+    "expected": "观测被接收并返回 record_id",
+    "actual": "HTTP 201 obs_mx8ccerv_xo1zrn",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "record_id": "obs_mx8ccerv_xo1zrn"
+    },
+    "created_at": "2026-12-04T02:04:51.028Z"
+  },
+  {
+    "record_id": "tr_mx8ccesl_6cyzmf",
+    "case_id": "T01b",
+    "version": "v1.0",
+    "run": "suite-1796349891044",
+    "input": "远程重新采集",
+    "expected": "新观测关联 request_id，非旧值",
+    "actual": "ack=accepted result=completed rid=req_mx8cces8_bsfbf7",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "request_id": "req_mx8cces8_bsfbf7",
+      "record_id": "obs_mx8ccesf_urr695"
+    },
+    "created_at": "2026-12-04T02:04:51.045Z"
+  },
+  {
+    "record_id": "tr_mx8ccesu_wkb0sy",
+    "case_id": "T01c",
+    "version": "v1.0",
+    "run": "suite-1796349891053",
+    "input": "断电/超时",
+    "expected": "过期任务的结果被拒绝，旧值不标为本次完成",
+    "actual": "HTTP 409 result ignored: task expired",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.054Z"
+  },
+  {
+    "record_id": "tr_mx8ccet5_tq5dc4",
+    "case_id": "T02",
+    "version": "v1.0",
+    "run": "suite-1796349891064",
+    "input": "语言映射查询/采集",
+    "expected": "区分查询旧数据与请求新采集，标注 rule_based",
+    "actual": "query=query_latest sample=request_sample mode=rule_based",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "note": "规则映射自检；真实语音需模型服务留证"
+    },
+    "created_at": "2026-12-04T02:04:51.065Z"
+  },
+  {
+    "record_id": "tr_mx8cceth_b8kdx9",
+    "case_id": "T03",
+    "version": "v1.0",
+    "run": "suite-1796349891077",
+    "input": "视觉结果与纠错",
+    "expected": "图像+推理+人工纠正可对应",
+    "actual": "ok -> corrected",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "image_id": "img_mx8ccet7_frgjh2"
+    },
+    "created_at": "2026-12-04T02:04:51.077Z"
+  },
+  {
+    "record_id": "tr_mx8ccetp_1h5814",
+    "case_id": "T04",
+    "version": "v1.0",
+    "run": "suite-1796349891084",
+    "input": "低置信度/异常输出",
+    "expected": "低分或未知被拒识，不伪造事实",
+    "actual": "模型无法确认画面内容，请补充信息或重新采集",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.085Z"
+  },
+  {
+    "record_id": "tr_mx8ccety_n31qfh",
+    "case_id": "T05",
+    "version": "v1.0",
+    "run": "suite-1796349891094",
+    "input": "取消与迟到结果",
+    "expected": "取消后迟到阶段被拒，不重新播报",
+    "actual": "HTTP 409 session cancelled: late result ignored",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.094Z"
+  },
+  {
+    "record_id": "tr_mx8cceu9_lyehrd",
+    "case_id": "T06",
+    "version": "v1.0",
+    "run": "suite-1796349891104",
+    "input": "来源缺失/观测陈旧",
+    "expected": "陈旧数据标为 stale，不冒充当前成功",
+    "actual": "陈旧=stale 缺失=not_attempted",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.105Z"
+  },
+  {
+    "record_id": "tr_mx8cceui_3gkkrz",
+    "case_id": "T07",
+    "version": "v1.0",
+    "run": "suite-1796349891113",
+    "input": "GNSS无解/多源冲突",
+    "expected": "无解保留证据但标失败，不判设备故障或危险",
+    "actual": "最近一次采集失败或无有效解",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.114Z"
+  },
+  {
+    "record_id": "tr_mx8cceuw_yw87d4",
+    "case_id": "T08",
+    "version": "v1.0",
+    "run": "suite-1796349891127",
+    "input": "主动提醒与显式偏好",
+    "expected": "关闭提醒后不再触发；重复事件冷却",
+    "actual": "首次=true 关闭后=false (preference)",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.128Z"
+  },
+  {
+    "record_id": "tr_mx8cceuz_sq2n6x",
+    "case_id": "T09",
+    "version": "v1.0",
+    "run": "suite-1796349891131",
+    "input": "关闭外网",
+    "expected": "本地与联网能力分列，标注运行位置",
+    "actual": "本地 4 项 / 联网 3 项",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "note": "能力表自检；实物断网需现场验证"
+    },
+    "created_at": "2026-12-04T02:04:51.131Z"
+  },
+  {
+    "record_id": "tr_mx8ccev7_oky1ud",
+    "case_id": "T10",
+    "version": "v1.0",
+    "run": "suite-1796349891139",
+    "input": "恢复补传/队列满",
+    "expected": "原始时间与补传时间分离，本地保存不等于远端已收",
+    "actual": "local_saved -> received",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "original_at": "2026-12-04T02:04:51.134Z",
+      "retry_at": "2026-12-04T02:04:51.137Z"
+    },
+    "created_at": "2026-12-04T02:04:51.139Z"
+  },
+  {
+    "record_id": "tr_mx8ccevi_bppxg7",
+    "case_id": "T11",
+    "version": "v1.0",
+    "run": "suite-1796349891149",
+    "input": "重复/乱序/过期命令",
+    "expected": "重复事件去重，过期任务不复活",
+    "actual": "重复=409 过期任务=4",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.150Z"
+  },
+  {
+    "record_id": "tr_mx8ccevn_t82upz",
+    "case_id": "T12",
+    "version": "v1.0",
+    "run": "suite-1796349891155",
+    "input": "用户理解与任务恢复",
+    "expected": "记录任务执行与恢复；不补造真人数据",
+    "actual": "run=run_mx8ccevk_sg7m78（仅自检，不冒充真人）",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-04T02:04:51.155Z"
+  },
+  {
+    "record_id": "tr_mxibd3rd_3ojmtm",
+    "case_id": "T01a",
+    "version": "v1.0",
+    "run": "suite-1796952905544",
+    "input": "真实采集上行",
+    "expected": "观测被接收并返回 record_id",
+    "actual": "HTTP 201 obs_mxibd3r2_x0rh3g",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "record_id": "obs_mxibd3r2_x0rh3g"
+    },
+    "created_at": "2026-12-11T01:35:05.545Z"
+  },
+  {
+    "record_id": "tr_mxibd3rw_w5lqhr",
+    "case_id": "T01b",
+    "version": "v1.0",
+    "run": "suite-1796952905564",
+    "input": "远程重新采集",
+    "expected": "新观测关联 request_id，非旧值",
+    "actual": "ack=accepted result=completed rid=req_mxibd3rj_9eeb6n",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "request_id": "req_mxibd3rj_9eeb6n",
+      "record_id": "obs_mxibd3rr_bnqa50"
+    },
+    "created_at": "2026-12-11T01:35:05.564Z"
+  },
+  {
+    "record_id": "tr_mxibd3s5_ofkh8q",
+    "case_id": "T01c",
+    "version": "v1.0",
+    "run": "suite-1796952905572",
+    "input": "断电/超时",
+    "expected": "过期任务的结果被拒绝，旧值不标为本次完成",
+    "actual": "HTTP 409 result ignored: task expired",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.573Z"
+  },
+  {
+    "record_id": "tr_mxibd3sh_do0zck",
+    "case_id": "T02",
+    "version": "v1.0",
+    "run": "suite-1796952905585",
+    "input": "语言映射查询/采集",
+    "expected": "区分查询旧数据与请求新采集，标注 rule_based",
+    "actual": "query=query_latest sample=request_sample mode=rule_based",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "note": "规则映射自检；真实语音需模型服务留证"
+    },
+    "created_at": "2026-12-11T01:35:05.585Z"
+  },
+  {
+    "record_id": "tr_mxibd3to_hjeitl",
+    "case_id": "T03",
+    "version": "v1.0",
+    "run": "suite-1796952905628",
+    "input": "视觉结果与纠错",
+    "expected": "图像+推理+人工纠正可对应",
+    "actual": "ok -> corrected",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "image_id": "img_mxibd3sk_joma7b"
+    },
+    "created_at": "2026-12-11T01:35:05.628Z"
+  },
+  {
+    "record_id": "tr_mxibd3tx_bcugzi",
+    "case_id": "T04",
+    "version": "v1.0",
+    "run": "suite-1796952905636",
+    "input": "低置信度/异常输出",
+    "expected": "低分或未知被拒识，不伪造事实",
+    "actual": "模型无法确认画面内容，请补充信息或重新采集",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.637Z"
+  },
+  {
+    "record_id": "tr_mxibd3u7_udsuyg",
+    "case_id": "T05",
+    "version": "v1.0",
+    "run": "suite-1796952905647",
+    "input": "取消与迟到结果",
+    "expected": "取消后迟到阶段被拒，不重新播报",
+    "actual": "HTTP 409 session cancelled: late result ignored",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.647Z"
+  },
+  {
+    "record_id": "tr_mxibd3ui_iech8p",
+    "case_id": "T06",
+    "version": "v1.0",
+    "run": "suite-1796952905658",
+    "input": "来源缺失/观测陈旧",
+    "expected": "陈旧数据标为 stale，不冒充当前成功",
+    "actual": "陈旧=stale 缺失=not_attempted",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.658Z"
+  },
+  {
+    "record_id": "tr_mxibd3ur_sxjpah",
+    "case_id": "T07",
+    "version": "v1.0",
+    "run": "suite-1796952905666",
+    "input": "GNSS无解/多源冲突",
+    "expected": "无解保留证据但标失败，不判设备故障或危险",
+    "actual": "最近一次采集失败或无有效解",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.667Z"
+  },
+  {
+    "record_id": "tr_mxibd3v7_v2w0cw",
+    "case_id": "T08",
+    "version": "v1.0",
+    "run": "suite-1796952905683",
+    "input": "主动提醒与显式偏好",
+    "expected": "关闭提醒后不再触发；重复事件冷却",
+    "actual": "首次=true 关闭后=false (preference)",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.683Z"
+  },
+  {
+    "record_id": "tr_mxibd3va_kuv2gf",
+    "case_id": "T09",
+    "version": "v1.0",
+    "run": "suite-1796952905686",
+    "input": "关闭外网",
+    "expected": "本地与联网能力分列，标注运行位置",
+    "actual": "本地 4 项 / 联网 3 项",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "note": "能力表自检；实物断网需现场验证"
+    },
+    "created_at": "2026-12-11T01:35:05.686Z"
+  },
+  {
+    "record_id": "tr_mxibd3vj_sl3ri3",
+    "case_id": "T10",
+    "version": "v1.0",
+    "run": "suite-1796952905695",
+    "input": "恢复补传/队列满",
+    "expected": "原始时间与补传时间分离，本地保存不等于远端已收",
+    "actual": "local_saved -> received",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": {
+      "original_at": "2026-12-11T01:35:05.689Z",
+      "retry_at": "2026-12-11T01:35:05.692Z"
+    },
+    "created_at": "2026-12-11T01:35:05.695Z"
+  },
+  {
+    "record_id": "tr_mxibd3vt_d1clwj",
+    "case_id": "T11",
+    "version": "v1.0",
+    "run": "suite-1796952905705",
+    "input": "重复/乱序/过期命令",
+    "expected": "重复事件去重，过期任务不复活",
+    "actual": "重复=409 过期任务=2",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.705Z"
+  },
+  {
+    "record_id": "tr_mxibd3w0_lizke6",
+    "case_id": "T12",
+    "version": "v1.0",
+    "run": "suite-1796952905712",
+    "input": "用户理解与任务恢复",
+    "expected": "记录任务执行与恢复；不补造真人数据",
+    "actual": "run=run_mxibd3vw_3jrfxn（仅自检，不冒充真人）",
+    "result": "pass",
+    "run_location": "local",
+    "evidence": null,
+    "created_at": "2026-12-11T01:35:05.712Z"
+  }
+]

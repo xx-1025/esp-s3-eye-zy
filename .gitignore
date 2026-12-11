@@ -1,19 +1,20 @@
-# ---------- 板端 ----------
-# 里面是 WiFi 密码 + VPS 地址，绝对不要提交
-firmware/include/config.h
-firmware/.pio/
-firmware/.vscode/
+# ---------- 编译产物（几十 MB，绝不提交） ----------
+**/.pio/
+**/.vscode/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
 
-# ---------- 服务端 ----------
-# 运行期产生的原始记录，不进仓库（要交作业的话单独拷出来）
-server/data/
-server/node_modules/
-*.log
+# ---------- 运行期数据（测试报告 test_*.json 是证据，保留） ----------
+**/server/data/*
+!**/server/data/test_records.json
+!**/server/data/test_runs.json
+**/*.ndjson
+**/*.log
 
-# ---------- Python ----------
-__pycache__/
-*.pyc
+# ---------- 含密钥的用户配置（提交 example，不提交实体） ----------
+week1-imu/firmware/include/config.h
 
-# ---------- 系统 ----------
+# ---------- 系统 junk ----------
 .DS_Store
 Thumbs.db

@@ -1,0 +1,41 @@
+[
+  {
+    "run_id": "run_mx8cbyo7_k1cldj",
+    "round": 1,
+    "version": "v1",
+    "participant_code": "AUTOMATED-SELFTEST",
+    "task": "脚本自检",
+    "success": true,
+    "duration_ms": 1,
+    "help_count": 0,
+    "observation": "非真人测试，不计入同伴测试样本",
+    "quote": "",
+    "created_at": "2026-12-04T02:04:30.151Z"
+  },
+  {
+    "run_id": "run_mx8ccevk_sg7m78",
+    "round": 1,
+    "version": "v1",
+    "participant_code": "AUTOMATED-SELFTEST",
+    "task": "脚本自检",
+    "success": true,
+    "duration_ms": 1,
+    "help_count": 0,
+    "observation": "非真人测试，不计入同伴测试样本",
+    "quote": "",
+    "created_at": "2026-12-04T02:04:51.152Z"
+  },
+  {
+    "run_id": "run_mxibd3vw_3jrfxn",
+    "round": 1,
+    "version": "v1",
+    "participant_code": "AUTOMATED-SELFTEST",
+    "task": "脚本自检",
+    "success": true,
+    "duration_ms": 1,
+    "help_count": 0,
+    "observation": "非真人测试，不计入同伴测试样本",
+    "quote": "",
+    "created_at": "2026-12-11T01:35:05.708Z"
+  }
+]

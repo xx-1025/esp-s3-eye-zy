@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ego Link · 交互原型验收台</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark"></span>
+      <div><h1>Ego Link</h1><p>随身智能终端 · 交互原型验收台</p></div>
+    </div>
+    <div class="head-right">
+      <span class="conn" id="conn"><span class="dot"></span><span id="connText">连接中…</span></span>
+      <span class="ver" id="ver"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="data">数据</button>
+    <button class="tab" data-tab="feedback">事件反馈</button>
+    <button class="tab" data-tab="voice">语言语音</button>
+    <button class="tab" data-tab="vision">视觉</button>
+    <button class="tab" data-tab="state">状态上下文</button>
+    <button class="tab" data-tab="tests">测试用例</button>
+  </nav>
+
+  <section class="view active" id="view-data">
+    <div class="cards" id="cards"><div class="empty">等待开发板上报第一条观测…</div></div>
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>远程采集</h2><p>下发新采集任务，用 request_id 追踪回执</p></div>
+        <button id="sampleBtn" class="btn">采集一次最新数据</button>
+      </div>
+      <div id="taskState" class="task-state"><span class="muted">尚未发起任务</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>原始记录</h2><p>最近 20 条观测；来源 live/replay/synthetic 明确标记</p></div>
+        <button id="refreshBtn" class="btn ghost">刷新</button>
+      </div>
+      <div class="table-wrap">
+        <table id="obsTable"><thead><tr>
+          <th>记录 ID</th><th>设备 / 传感源</th><th>值</th><th>来源</th><th>采集时间</th><th>接收时间</th><th>状态</th>
+        </tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-feedback">
+    <div class="grid2">
+      <div class="panel">
+        <h2>按键 / 触摸事件（第3周）</h2>
+        <p class="sub">本地确认与远端接收分开；无远端证据不得显示「对方已收到」</p>
+        <div class="form-row">
+          <input id="evtDevice" placeholder="设备标识" value="DEV-TEST">
+          <select id="evtKind"><option value="button">按键</option><option value="touch">触摸</option></select>
+        </div>
+        <label class="chk"><input type="checkbox" id="evtAck" checked> 本地已确认（设备振动/灯光反馈）</label>
+        <button id="evtBtn" class="btn">触发事件</button>
+      </div>
+      <div class="panel">
+        <h2>查看者回应</h2>
+        <p class="sub">回应、忽略或取消；事件去重按 event_id</p>
+        <div id="evtList" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-voice">
+    <div class="grid2">
+      <div class="panel">
+        <h2>自然语言受限工具（第4周）</h2>
+        <p class="sub">规则解析，明确标注 rule_based；含糊时要求澄清，不生成坐标</p>
+        <div class="form-row">
+          <input id="intentText" placeholder="试试：查看上次数据 / 重新采集一次 / 停止">
+          <button id="intentBtn" class="btn">解析意图</button>
+        </div>
+        <div id="intentResult" class="result"></div>
+      </div>
+      <div class="panel">
+        <h2>语音会话（第5-6周）</h2>
+        <p class="sub">录音→识别→任务→播报；取消后迟到结果隔离</p>
+        <div class="form-row">
+          <input id="voiceDevice" placeholder="设备标识" value="DEV-TEST">
+          <select id="voiceSource"><option value="device">设备音频</option><option value="near_edge">电脑音频(近端)</option></select>
+        </div>
+        <button id="voiceStart" class="btn">创建会话</button>
+        <button id="voiceCancel" class="btn ghost">停止 / 取消</button>
+        <div id="voiceState" class="result">尚未创建会话</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-vision">
+    <div class="grid2">
+      <div class="panel">
+        <h2>按需图像采集（第7周）</h2>
+        <p class="sub">只在请求或事件触发后取图；上次成功图像不得标为本次</p>
+        <div class="form-row">
+          <input id="imgDevice" placeholder="设备标识" value="DEV-TEST">
+          <select id="imgStatus"><option value="ok">采集成功</option><option value="blocked">镜头遮挡</option><option value="failed">采集失败</option></select>
+        </div>
+        <button id="imgBtn" class="btn">记录一次图像采集</button>
+        <div id="imgList" class="list"></div>
+      </div>
+      <div class="panel">
+        <h2>视觉推理与纠错（第8-9周）</h2>
+        <p class="sub">分数不写成现实正确率；低分/未知可重采或纠正</p>
+        <div class="form-row">
+          <select id="infImage"></select>
+          <input id="infLabel" placeholder="标签" value="画面可用">
+        </div>
+        <div class="form-row">
+          <input id="infScore" type="number" step="0.01" value="0.82" placeholder="分数">
+          <input id="infModel" placeholder="模型版本" value="baseline-v1">
+        </div>
+        <button id="infBtn" class="btn">提交推理结果</button>
+        <div id="infList" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-state">
+    <div class="grid2">
+      <div class="panel">
+        <h2>多源状态（第10周）</h2>
+        <p class="sub">区分未尝试 / 失败 / 成功 / 陈旧；不把旧值当当前成功</p>
+        <div class="form-row">
+          <input id="stDevice" placeholder="设备标识" value="DEV-TEST">
+          <input id="stSource" placeholder="传感源" value="touch">
+        </div>
+        <button id="stBtn" class="btn">计算来源状态</button>
+        <div id="stList" class="list"></div>
+      </div>
+      <div class="panel">
+        <h2>交互上下文（第11周）</h2>
+        <p class="sub">原始观测 / 派生状态 / 决策三层；证据可追溯</p>
+        <button id="ctxBtn" class="btn ghost">刷新上下文</button>
+        <div id="ctxBox" class="result"></div>
+        <h2 style="margin-top:18px">显式偏好（第12周）</h2>
+        <button id="prefOff" class="btn ghost">关闭提醒</button>
+        <button id="prefReset" class="btn ghost">恢复默认</button>
+        <div id="prefBox" class="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-tests">
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>T01–T12 测试用例执行</h2><p>结果只记实际执行；not_verified 不算通过</p></div>
+        <button id="runTests" class="btn">运行全部用例</button>
+      </div>
+      <div id="testOut" class="result">点击运行，脚本会逐个执行接口并写回结果。</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>测试报告</h2><p>按用例汇总；真实模型/硬件能力须单独留证</p></div>
+        <button id="reportBtn" class="btn ghost">刷新报告</button>
+      </div>
+      <div id="reportBox"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>数据契约：device_id · source · record_id · observed_at/time_quality · received_at · unit · status · source_type</span>
+    <span id="clock"></span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
