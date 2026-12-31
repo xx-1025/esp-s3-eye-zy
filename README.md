@@ -50,9 +50,11 @@ node test-suite.mjs                           # 期望：14/14 通过
 
 ---
 
-## 验收报告
+## 验收与成果包
 
-以独立评审视角对两个项目做的实测验收（含跑通证据、扣分点与边界）见 [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)。
+- [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md) — 独立验收报告（跑通证据、扣分点与边界，自评 98/100）
+- [`docs/DELIVERY.md`](docs/DELIVERY.md) — 合并成果包（P1–P4/O1–O2/C1 证据映射、指标计算、个人迁移与安全诚信说明）
+- [`docs/WEEKLY.md`](docs/WEEKLY.md) — 18 周逐周实现对照
 
 一句话结论：**全链路跑通（Week1 28/28、Ego Link 14/14、页面冒烟 16/16）；Week1 有真实硬件证据；Ego Link 板端联网上报由用户本人实测确认通过。**
 
@@ -64,7 +66,9 @@ node test-suite.mjs                           # 期望：14/14 通过
 .
 ├── README.md                 本文件
 ├── docs/
-│   └── ACCEPTANCE.md         独立验收报告（评分 + 证据 + 边界）
+│   ├── ACCEPTANCE.md         独立验收报告（评分 + 证据 + 边界）
+│   ├── DELIVERY.md           合并成果包（考核映射 + 指标 + 迁移 + 安全）
+│   └── WEEKLY.md             18 周逐周对照
 ├── week1-imu/                项目 A：真实 IMU 采集链路
 │   ├── firmware/             板端：I2C 扫描 / IMU 识别 / 校准 / 上报
 │   ├── server/               零依赖 Node：ingest / latest / history / export
