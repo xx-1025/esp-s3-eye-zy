@@ -13,7 +13,7 @@
 | 接口与状态说明 | [`ego-link/server/server.js`](../ego-link/server/server.js)、[`ego-link/server/logic.js`](../ego-link/server/logic.js) | 21 个 HTTP 接口、状态机、数据契约（live/replay/synthetic） |
 | 合并测试报告 | [`ACCEPTANCE.md`](ACCEPTANCE.md) + 本文件 | 自评 98/100，含证据、扣分点与边界 |
 | 逐周对照 | [`WEEKLY.md`](WEEKLY.md) | 18 周要求 ↔ 代码路径 ↔ 验证状态 |
-| 原始测试记录 | [`ego-link/server/data/test_records.json`](../ego-link/server/data/test_records.json)（42 条）、`test_runs.json`（3 轮） | 保留失败样本，不补造 |
+| 原始测试记录 | [`ego-link/server/data/test_records.json`](../ego-link/server/data/test_records.json)（56 条）、`test_runs.json`（4 轮） | 保留失败样本，不补造；每次复测追加，实时值以 `metrics.mjs` 为准 |
 | 指标计算脚本 | [`ego-link/tools/metrics.mjs`](../ego-link/tools/metrics.mjs) | 从原始记录计算，未测项标 `not_measured` |
 
 ---
@@ -25,7 +25,7 @@
 | **P1** 基础闭环与语言/语音实现（1–6周） | 20% | [`week1-imu/`](../week1-imu/) 真实 IMU 28/28；`ego-link` T01a–T06 测试记录；服务端任务状态机、规则受限工具、语音会话与 409 迟到隔离 |
 | **P2** 视觉与多源交互实现（7–12周） | 20% | T03–T08 测试记录；`/api/images`、`/api/inferences`、`/api/prompts`、`/api/context`、`/api/states`、`/api/preferences`；T08 偏好 bug 修复前后对照 |
 | **P3** 协同联调与异常恢复（13–15周） | 15% | `/api/capabilities`、`/api/network/events`、`/api/robustness/check`；固件 Preferences 离线缓存与 `expires_at` 二次拦截；T09–T11 |
-| **P4** 测试、迭代与工程记录（全学期） | 15% | 42 条 `test_records.json` + 3 轮 `test_runs.json` + `metrics.mjs`；Git 提交历史；遗留失败样本 1 条（T08 修复前） |
+| **P4** 测试、迭代与工程记录（全学期） | 15% | 56 条 `test_records.json` + 4 轮 `test_runs.json` + `metrics.mjs`；Git 提交历史；遗留失败样本 1 条（T08 修复前） |
 | **O1** 最终可运行原型（18周） | 15% | 两个项目均可独立启动并通过冒烟；板端联网上报由用户本人实测确认通过 |
 | **O2** 验证报告与个人迁移（16–18周） | 5% | 本报告 + `ACCEPTANCE.md` + `WEEKLY.md`；个人迁移填在下节，**当前待填** |
 | **C1** 个人解释、修改与复盘（17–18周） | 10% | 现场解释与小修改题目见第四节，**当前待现场填写** |
@@ -38,11 +38,11 @@
 
 | 指标 | 结果 | 计算口径 |
 |---|---|---|
-| 任务完成率（自动化用例） | **41/42 = 97.62%** | 通过次数 / 实际尝试次数，保留 1 条失败（T08 修复前） |
-| 用例覆盖 | T01a–T12 共 14 项 | 每用例 3 轮独立运行 |
+| 任务完成率（自动化用例） | **55/56 = 98.21%** | 通过次数 / 实际尝试次数，保留 1 条失败（T08 修复前）；随复测轮次增长，实时值以 `node tools/metrics.mjs` 为准 |
+| 用例覆盖 | T01a–T12 共 14 项 | 每用例 4 轮独立运行，最近一轮 14/14 全过 |
 | 响应时间 | `not_measured` | 原始记录无「输入结束→首次反馈 / 完成 / 取消→停止」时间戳；**不填示范值**，需同一时钟实测补录 |
 | 误触发与重复提醒次数 | `not_measured` | 需在固定事件序列上统计误触发/漏触发/重复提醒，注明序列与运行时长 |
-| 两轮同伴测试对照 | `not_measured`（真人样本 0） | `test_runs.json` 3 轮均为 `AUTOMATED-SELFTEST`，明确不计入同伴测试 |
+| 两轮同伴测试对照 | `not_measured`（真人样本 0） | `test_runs.json` 4 轮均为 `AUTOMATED-SELFTEST`，明确不计入同伴测试 |
 | 前后比较 | 仅 T08 修复前后 | 修复前失败 1 条、修复后通过；第9/16周同类任务对照待补 |
 
 > 按课程口径 `not_measured` / `not_verified` 不折算为通过。本项目不把自动化脚本自检冒充真人任务测试，也不把示范数值冒充响应时间预算。
